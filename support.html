@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support — Whelpora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f5;
+    --text: #1a1208;
+    --text-2: #4a3018;
+    --text-3: #8a6845;
+    --choc: #3d2410;
+    --green: #a8c832;
+    --border: rgba(61,36,16,0.12);
+    --shadow: 0 2px 20px rgba(30,10,0,0.06);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); font-family:'DM Sans',sans-serif; font-weight:300; color:var(--text); line-height:1.7; font-size:15px; }
+
+  nav {
+    position:sticky; top:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 48px; height:58px;
+    background:rgba(250,248,245,0.88); backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-logo { font-size:11px; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:var(--choc); text-decoration:none; }
+  .nav-logo img { display:block; height:22px; width:auto; }
+  .nav-links { display:flex; align-items:center; gap:24px; list-style:none; }
+  .nav-links a { font-size:13px; font-weight:300; color:var(--text-2); text-decoration:none; }
+  .nav-links a { white-space:nowrap; }
+  @media (max-width:600px) {
+    nav { padding:0 20px; }
+    .nav-links { gap:16px; }
+    .nav-links li:nth-child(-n+2) { display:none; }
+  }
+  .nav-cta { background:var(--green); color:#111 !important; padding:7px 18px; border-radius:100px; font-weight:500 !important; font-size:13px !important; }
+
+  .legal-header { padding:60px 0 40px; border-bottom:1px solid var(--border); margin-bottom:0; }
+  .legal-header-inner { max-width:860px; margin:0 auto; padding:0 48px; }
+  .legal-label { font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--text-3); margin-bottom:12px; }
+  h1 { font-size:36px; font-weight:400; letter-spacing:-0.02em; color:var(--choc); margin-bottom:8px; }
+  .legal-meta { font-size:13px; color:var(--text-3); font-weight:300; }
+
+  .legal-body { max-width:860px; margin:0 auto; padding:48px 48px 120px; }
+
+  .summary-box {
+    background:rgba(168,200,50,0.08); border:1px solid rgba(168,200,50,0.25);
+    border-radius:12px; padding:24px 28px; margin-bottom:48px;
+  }
+  .summary-box h3 { font-size:13px; font-weight:500; letter-spacing:0.08em; text-transform:uppercase; color:var(--choc); margin-bottom:10px; }
+  .summary-box p { font-size:13px; color:var(--text-2); line-height:1.75; }
+
+  .toc { margin-bottom:56px; }
+  .toc h3 { font-size:11px; font-weight:500; letter-spacing:0.14em; text-transform:uppercase; color:var(--text-3); margin-bottom:14px; }
+  .toc ol { padding-left:20px; }
+  .toc ol.toc-own { list-style:none; padding-left:0; }
+  .toc-n { display:inline-block; min-width:2.2em; }
+  .toc li { font-size:13px; color:var(--text-2); margin-bottom:4px; }
+  .toc a { color:var(--choc); text-decoration:none; }
+  .toc a:hover { text-decoration:underline; }
+
+  .clause { margin-bottom:52px; scroll-margin-top:80px; }
+  .clause-num { font-size:10px; font-weight:600; letter-spacing:0.2em; text-transform:uppercase; color:var(--green); margin-bottom:10px; display:flex; align-items:center; gap:8px; }
+  .clause-num::after { content:''; height:1px; background:var(--border); width:40px; }
+  h2 { font-size:22px; font-weight:400; color:var(--choc); margin-bottom:18px; letter-spacing:-0.01em; }
+  h3.sub { font-size:15px; font-weight:500; color:var(--text); margin:20px 0 8px; }
+
+  p { margin-bottom:14px; }
+  p:last-child { margin-bottom:0; }
+
+  .notice-box {
+    background:rgba(61,36,16,0.05); border-left:3px solid var(--choc);
+    border-radius:0 8px 8px 0; padding:16px 20px; margin:20px 0;
+  }
+  .notice-box strong { font-weight:500; color:var(--choc); }
+
+  ol.clauses { list-style:none; padding:0; }
+  ol.clauses li { padding:6px 0 6px 0; color:var(--text-2); }
+  ol.clauses li::before { content:attr(data-n); font-weight:500; color:var(--choc); margin-right:8px; }
+
+  ul.plain { list-style:none; padding:0; margin-bottom:14px; }
+  ul.plain li { padding:5px 0 5px 18px; position:relative; color:var(--text-2); }
+  ul.plain li::before { content:'–'; position:absolute; left:0; color:var(--text-3); }
+  ul.plain.lettered li { padding-left:0; }
+  ul.plain.lettered li::before { content:none; }
+
+  table { width:100%; border-collapse:collapse; margin:20px 0; font-size:13px; }
+  th { text-align:left; font-weight:500; color:var(--choc); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; padding:10px 14px; border-bottom:2px solid var(--border); }
+  td { padding:10px 14px; border-bottom:1px solid var(--border); color:var(--text-2); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:rgba(61,36,16,0.02); }
+
+  footer { background:var(--choc); padding:36px 48px; }
+  .footer-inner { max-width:860px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:11.5px; }
+  .footer-logo { color:rgba(250,248,245,0.5); letter-spacing:0.18em; text-transform:uppercase; font-weight:400; }
+  .footer-links { display:flex; gap:20px; }
+  .footer-links a { color:rgba(250,248,245,0.45); text-decoration:none; }
+  .footer-links a:hover { color:var(--green); }
+  .placeholder { background:#fff3c4; padding:0 4px; border-radius:3px; }
+  .legal-body a { color:var(--choc); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://www.whelpora.com" class="nav-logo" aria-label="Whelpora home"><img src="/wordmark-espresso.png" alt="Whelpora" width="440" height="100"></a>
+  <ul class="nav-links">
+    <li><a href="https://www.whelpora.com/#features">Features</a></li>
+    <li><a href="https://www.whelpora.com/#pricing">Pricing</a></li>
+    <li><a href="https://app.whelpora.com">Sign in</a></li>
+    <li><a href="https://app.whelpora.com/signup" class="nav-cta">Start free</a></li>
+  </ul>
+</nav>
+
+<div class="legal-header">
+  <div class="legal-header-inner">
+    <p class="legal-label">Support</p>
+    <h1>Whelpora Support</h1>
+    <p class="legal-meta">Help with Whelpora on the web and in the Whelpora app.</p>
+  </div>
+</div>
+
+<div class="legal-body">
+
+  <div class="summary-box">
+    <h3>Contact us</h3>
+    <p>Email <a href="mailto:support@whelpora.com">support@whelpora.com</a>. Tell us the email address on your Whelpora account and what you were doing when the problem happened. A screenshot helps.</p>
+  </div>
+
+  <div class="clause" id="signin">
+    <h2>Signing in</h2>
+    <p>Sign in with the email address and password for your Whelpora account. The same account works on the web at <a href="https://app.whelpora.com">app.whelpora.com</a> and in the Whelpora app.</p>
+    <p>If you have forgotten your password, choose "Forgot password" on the sign-in screen and follow the email we send you.</p>
+  </div>
+
+  <div class="clause" id="data">
+    <h2>Your records</h2>
+    <p>Your dogs, litters, puppies, buyers and paperwork are saved to your account, so they appear on every device you sign in on.</p>
+    <p>You can export your data in Settings.</p>
+  </div>
+
+  <div class="clause" id="delete">
+    <h2>Deleting your account</h2>
+    <p>You can delete your account yourself: Settings → Profile &amp; Account → Delete Account. You are signed out everywhere, and the account is permanently deleted 14 days later. You can restore it during those 14 days.</p>
+    <p>Contracts your buyers signed are kept for 7 years after deletion, so each buyer can still get their copy. The <a href="https://www.whelpora.com/privacy.html">Privacy Policy</a> explains this in full.</p>
+  </div>
+
+  <div class="clause" id="legal">
+    <h2>Privacy and terms</h2>
+    <p><a href="https://www.whelpora.com/privacy.html">Privacy Policy</a></p>
+    <p><a href="https://www.whelpora.com/terms.html">Terms and Conditions</a></p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <span class="footer-logo">Whelpora &nbsp;·&nbsp; Susse Pty Ltd ACN 695 394 079 &nbsp;·&nbsp; New Farm QLD 4005</span>
+    <div class="footer-links">
+      <a href="https://www.whelpora.com/privacy.html">Privacy Policy</a>
+      <a href="https://www.whelpora.com/terms.html">Terms and Conditions</a>
+      <a href="mailto:support@whelpora.com">support@whelpora.com</a>
+      <a href="https://app.whelpora.com">Sign in</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
